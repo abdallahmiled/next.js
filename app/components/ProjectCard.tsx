@@ -1,20 +1,21 @@
-import ProjectCard from '../components/ProjectCard'
+import '../globals.css'
 
-const projects = [
-  { title: 'Projet 1', description: 'Description du projet 1', image: '/project1.png' },
-  { title: 'Projet 2', description: 'Description du projet 2', image: '/project2.png' },
-]
-
-export default function Projects() {
-  return (
-    <main>
-      <h1>Mes Projets</h1>
-      <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-        {projects.map((p, index) => (
-          <ProjectCard key={index} project={p} />
-        ))}
-      </div>
-    </main>
-  )
+type Project = {
+  title: string
+  description: string
+  image: string
 }
 
+type ProjectCardProps = {
+  project: Project
+}
+
+export default function ProjectCard({ project }: ProjectCardProps) {
+  return (
+    <div className="project-card">
+      <img src={project.image} alt={project.title} />
+      <h2>{project.title}</h2>
+      <p>{project.description}</p>
+    </div>
+  )
+}
